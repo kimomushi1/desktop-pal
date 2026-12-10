@@ -10,6 +10,8 @@ Desktop Palは、デスクトップを歩き回り、開いているウィンド
 
 詳しい動作、保存先、開発時の確認項目は [仕様書](SPECIFICATION.md) にまとめています。
 
+このGitHubリポジトリで公開しているのはドキュメントです。ソースから起動する場合は、別途アプリのソース一式を用意してください。
+
 ## 通常版を起動する
 
 ソース一式のルートで、Node.jsとnpmが使える状態にしてから実行します。
@@ -78,6 +80,30 @@ npm run vrm:ai -- my-vrm
 
 ## Lite版を起動・ビルドする
 
+### Windowsでソースから起動する
+
+1. Windows 10／11（x64）に [Node.jsのLTS版](https://nodejs.org/) をインストールします。npmはNode.jsと一緒に入ります。
+2. ソース一式を展開し、`lite` フォルダがあるプロジェクトのルートでPowerShellを開きます。初回の依存関係の取得にはインターネット接続が必要です。
+3. 以下を実行します。`node --version` と `npm.cmd --version` で、それぞれバージョンが表示されることを確認します。
+
+```powershell
+node --version
+npm.cmd --version
+Set-Location .\lite
+npm.cmd install
+npm.cmd run build:renderer
+New-Item -ItemType Directory -Path .\models -Force | Out-Null
+```
+
+4. `.vrm`、`.pmx`、`.pmd` のいずれかを `lite\models\` に置き、同じPowerShellで `npm.cmd start` を実行します。MMDはテクスチャを含めてフォルダごとコピーしてください。
+5. タスクバー右下の通知領域から「Desktop Pal Lite」を開きます。キャラが出ないときは「キャラ → ファイルから選ぶ…」でモデルを指定します。歩き回らせるだけなら「ウィンドウに乗る」をオフにできます。
+
+### Windowsでビルド済みアプリを起動する
+
+配布ZIPを入手済みの場合は、フォルダごと展開して `models\` にモデルを置き、隣の `Desktop Pal Lite.exe` をダブルクリックします。この手順はNode.jsやnpmのセットアップを省略できます。
+
+### macOSでソースから起動する
+
 ```bash
 cd lite
 npm install
@@ -85,15 +111,17 @@ npm run build:renderer
 npm start
 ```
 
-開発時は `lite/models/` にモデルを入れるか、トレイの「キャラ → ファイルから選ぶ…」で選択します。配布版では、アプリと同じ階層にある `models/` を使えます。
+開発時は `lite/models/` にモデルを入れるか、メニューバーの「キャラ → ファイルから選ぶ…」で選択します。配布版では、`.app` と同じ階層にある `models/` を使えます。
+
+### 配布パッケージを作成する
 
 | コマンド（`lite/` で実行） | 出力先 |
 | --- | --- |
 | `npm run dist -- mac` | `lite/dist/Desktop Pal Lite (Mac)/` |
-| `npm run dist -- win` | `lite/dist/Desktop Pal Lite (Windows)/` |
+| `npm.cmd run dist -- win`（WindowsのPowerShell） | `lite/dist/Desktop Pal Lite (Windows)/` |
 | `npm run dist` | 上記の両方 |
 
-配布パッケージには手順書とモデルを置くためのフォルダが入ります。パッケージング前に `npm run build:renderer` を実行してください。
+配布パッケージには手順書とモデルを置くためのフォルダが入ります。パッケージング前に `npm run build:renderer`（WindowsのPowerShellでは `npm.cmd run build:renderer`）を実行してください。
 
 ## 開発時の確認
 
