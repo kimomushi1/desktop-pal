@@ -12,12 +12,20 @@ Desktop Palは、デスクトップを歩き回り、開いているウィンド
 
 ## ソースを取得する
 
-[Node.jsのLTS版](https://nodejs.org/) をインストールしたあと、リポジトリをcloneして依存関係を入れます。
+[Node.jsのLTS版](https://nodejs.org/) をインストールしたあと、リポジトリをcloneします。全ソースは `desktop-pal-source.zip` に入っているため、展開してから依存関係を入れます。
 
 ```bash
 git clone https://github.com/kimomushi1/desktop-pal.git
 cd desktop-pal
+unzip -o desktop-pal-source.zip
 npm install
+```
+
+Windows PowerShellでは、cloneしたフォルダで次を実行します。
+
+```powershell
+Expand-Archive -LiteralPath .\desktop-pal-source.zip -DestinationPath .\ -Force
+npm.cmd install
 ```
 
 Node.jsにはnpmも含まれています。MMD・VRMモデルを別途用意しなくても、通常版は同梱の標準キャラクターで起動できます。
