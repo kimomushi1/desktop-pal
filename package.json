@@ -1,0 +1,31 @@
+{
+  "name": "desktop-pal",
+  "version": "0.1.0",
+  "description": "デスクトップを歩き回るキャラクター（画面の動きに興味を持ち、カーソルからは逃げる）",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/run.js",
+    "start:ai": "node scripts/run.js --ai",
+    "mmd": "node scripts/run.js --model=mmd",
+    "mmd:ai": "node scripts/run.js --model=mmd --ai",
+    "vrm": "node scripts/run.js --model=vrm",
+    "vrm:ai": "node scripts/run.js --model=vrm --ai",
+    "vrm:mic": "node scripts/run.js --model=vrm --no-system-audio",
+    "start:mmd": "node scripts/run.js --model=mmd",
+    "start:mic": "node scripts/run.js --no-system-audio",
+    "mmd:mic": "node scripts/run.js --model=mmd --no-system-audio",
+    "start:mmd:mic": "node scripts/run.js --model=mmd --no-system-audio",
+    "build:renderer": "esbuild renderer/app.js --bundle --format=iife --minify --outfile=renderer/bundle.js",
+    "test": "node test/motion.test.js",
+    "start:raw": "electron .",
+    "check:ai": "node scripts/check-ai.js",
+    "setup:mic": "node scripts/setup-mic.js"
+  },
+  "devDependencies": {
+    "@pixiv/three-vrm": "^3.5.5",
+    "electron": "^33.0.0",
+    "esbuild": "^0.24.0",
+    "three": "^0.170.0"
+  }
+}

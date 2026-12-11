@@ -1,0 +1,7 @@
+node_modules/
+lite/.parts/
+lite/dist/
+test-results/
+assets/whisper/*.bin
+assets/mmd/*/
+assets/vrm/*/
