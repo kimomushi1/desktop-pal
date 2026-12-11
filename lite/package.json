@@ -1,0 +1,20 @@
+{
+  "name": "desktop-pal-lite",
+  "productName": "Desktop Pal Lite",
+  "version": "1.0.0",
+  "description": "デスクトップを歩いてウィンドウに乗るキャラクター（MMD / VRM）",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build:renderer": "esbuild renderer/app.js --bundle --format=iife --minify --outfile=renderer/bundle.js",
+    "dist": "node scripts/dist.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "@pixiv/three-vrm": "^3.4.0",
+    "electron": "^33.0.0",
+    "esbuild": "^0.24.0",
+    "three": "0.170.0"
+  }
+}
